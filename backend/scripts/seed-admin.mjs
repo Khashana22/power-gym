@@ -3,7 +3,7 @@
  * Uses pg (already installed) and argon2 (already installed) directly.
  * Mirrors the exact hashing logic from AuthService (argon2.hash).
  *
- * Usage: node scripts/seed-admin.mjs
+ * Usage: SEED_ADMIN_PASSWORD=... node scripts/seed-admin.mjs
  */
 
 import pg from 'pg';
@@ -30,7 +30,11 @@ if (!DATABASE_URL) {
 }
 
 const TARGET_EMAIL = 'admin@powergym.com';
-const TARGET_PASSWORD = 'REMOVED_PASSWORD';
+const TARGET_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
+if (!TARGET_PASSWORD) {
+  console.error('❌ SEED_ADMIN_PASSWORD is not set');
+  process.exit(1);
+}
 const TARGET_FULLNAME = 'Admin';
 const TARGET_ROLE = 'OWNER';
 
@@ -57,7 +61,7 @@ async function run() {
 
     // 3. Hash the target password using argon2 (same as AuthService)
     const hashedPassword = await argon2.hash(TARGET_PASSWORD);
-    console.log(`\n✅ Argon2 hash generated for "${TARGET_PASSWORD}"`);
+    console.log(`\n✅ Argon2 hash generated`);
 
     if (users.length > 0) {
       // User exists — update password
@@ -112,7 +116,6 @@ async function run() {
 
     console.log('\n✅ Done. Login credentials:');
     console.log(`   Email:    ${TARGET_EMAIL}`);
-    console.log(`   Password: ${TARGET_PASSWORD}`);
   } finally {
     client.release();
     await pool.end();

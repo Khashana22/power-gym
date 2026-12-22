@@ -102,7 +102,7 @@ docker compose up -d
 cd backend
 npm install
 npx prisma migrate dev --name init
-npx prisma db seed         # admin@powergym.com / REMOVED_PASSWORD
+npx prisma db seed # uses SEED_ADMIN_PASSWORD from .env
 npm run start:dev
 
 # 3. Frontend — install, start
@@ -113,4 +113,4 @@ npm run dev
 
 Open http://localhost:3000 and log in with:
 - **Email**: admin@powergym.com
-- **Password**: REMOVED_PASSWORD
+- **Password**: the `SEED_ADMIN_PASSWORD` you set in `backend/.env`

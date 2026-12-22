@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { AuditAction } from '../../generated/prisma';
+import { AuditAction } from '../../generated/prisma/client';
 
 export interface AuditContext {
   userId?: string;

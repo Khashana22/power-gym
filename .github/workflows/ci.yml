@@ -32,7 +32,7 @@ jobs:
           NEXT_PUBLIC_API_URL: https://backend-zeta-sage-77.vercel.app
 
   build-backend:
-    name: Build Backend (NestJS 10)
+    name: Build Backend (NestJS 11)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code

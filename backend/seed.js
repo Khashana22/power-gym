@@ -1,3 +1,4 @@
+require('dotenv/config');
 const { Client } = require('pg');
 const argon2 = require('argon2');
 const crypto = require('crypto');
@@ -6,7 +7,11 @@ function cuid() {
   return 'c' + crypto.randomBytes(12).toString('hex');
 }
 
-const connectionString = "postgresql://neondb_owner:REMOVED_DB_PASSWORD@ep-delicate-water-arcqmylf.c-4.us-west-2.aws.neon.tech/neondb?sslmode=require";
+const connectionString = process.env.DATABASE_URL;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+if (!connectionString || !adminPassword) {
+  throw new Error('DATABASE_URL and SEED_ADMIN_PASSWORD must be set (see .env.example)');
+}
 
 async function run() {
   const client = new Client({ connectionString });
@@ -33,13 +38,13 @@ async function run() {
     const adminEmail = 'admin@powergym.com';
     const resUser = await client.query('SELECT id, email FROM "User" WHERE email = $1;', [adminEmail]);
     if (resUser.rows.length === 0) {
-      const hash = await argon2.hash('REMOVED_PASSWORD');
+      const hash = await argon2.hash(adminPassword);
       const userId = cuid();
       await client.query(
         'INSERT INTO "User" (id, "fullName", email, password, role, "gymId", "createdAt") VALUES ($1, $2, $3, $4, $5, $6, NOW());',
         [userId, 'Sayed Khashana', adminEmail, hash, 'OWNER', gymId]
       );
-      console.log("Created Admin User: admin@powergym.com / REMOVED_PASSWORD");
+      console.log("Created Admin User: admin@powergym.com");
     } else {
       console.log("Admin User already exists");
     }
