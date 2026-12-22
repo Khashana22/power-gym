@@ -5,13 +5,13 @@
 ### A Modern, Full-Stack Gym Management Platform
 
 [![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-power--gym--khashana.vercel.app-F97316?style=for-the-badge&logo=vercel&logoColor=white)](https://power-gym-khashana.vercel.app)
-[![API Status](https://img.shields.io/badge/API_Status-Online-22C55E?style=for-the-badge&logo=fastapi&logoColor=white)](https://backend-zeta-sage-77.vercel.app/health/db)
+[![CI](https://github.com/Khashana22/power-gym/actions/workflows/ci.yml/badge.svg)](https://github.com/Khashana22/power-gym/actions/workflows/ci.yml)
 [![GitHub License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 <br/>
 
 [![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![NestJS 10](https://img.shields.io/badge/NestJS_10-E0234E?style=flat-square&logo=nestjs&logoColor=white)](https://nestjs.com/)
+[![NestJS 11](https://img.shields.io/badge/NestJS_11-E0234E?style=flat-square&logo=nestjs&logoColor=white)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript_5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Prisma ORM](https://img.shields.io/badge/Prisma_ORM-2D3748?style=flat-square&logo=prisma&logoColor=white)](https://www.prisma.io/)
@@ -29,18 +29,14 @@
 
 ---
 
-## 🌟 Quick Access & Demo Credentials
-
-Try the full system live right now:
+## 🌟 Quick Access
 
 | Property | Value |
 | :--- | :--- |
 | 🌐 **Primary Live URL** | [https://power-gym-khashana.vercel.app](https://power-gym-khashana.vercel.app) |
 | 🌐 **Alternative Domain** | [https://powergymkhashana.vercel.app](https://powergymkhashana.vercel.app) |
-| 📧 **Demo Email** | `admin@powergym.com` |
-| 🔑 **Password** | `REMOVED_PASSWORD` |
+| 🔑 **Demo access** | Available on request |
 | 👤 **Gym Owner** | **Mohamed Mousa** |
-| 🛡️ **Role** | OWNER (Full System Access) |
 | 💱 **Currency** | Egyptian Pound (**EGP** - ج.م) |
 
 ---
@@ -111,7 +107,7 @@ flowchart TD
         Pages --> Proxy
     end
 
-    subgraph Backend ["⚙️ Backend (NestJS 10 REST API)"]
+    subgraph Backend ["⚙️ Backend (NestJS 11 REST API)"]
         AuthModule["Auth Module (JWT & Guards)"]
         MembersModule["Members & QR Module"]
         SubsModule["Subscriptions & Plans Module"]
@@ -224,7 +220,7 @@ erDiagram
 | **Typography** | [Google Fonts Cairo](https://fonts.google.com/specimen/Cairo) | Professional Arabic font designed for digital applications |
 | **UI Icons** | [Lucide React](https://lucide.dev/) | Consistent, professional icon set for all operations |
 | **Charts** | [Recharts](https://recharts.org/) | Interactive charts for revenue tracking and daily growth |
-| **Backend Framework** | [NestJS 10](https://nestjs.com/) | Enterprise-grade framework with Modules & Dependency Injection |
+| **Backend Framework** | [NestJS 11](https://nestjs.com/) | Enterprise-grade framework with Modules & Dependency Injection |
 | **ORM** | [Prisma ORM](https://www.prisma.io/) | Type-safe database modeling and high-performance queries |
 | **Database** | [Neon PostgreSQL](https://neon.tech/) | Serverless cloud PostgreSQL database with high availability |
 | **Authentication** | JWT & HttpOnly Cookies | Secure encryption and auth with role-based access control (RBAC) |
@@ -298,11 +294,14 @@ npm install
 
 # Configure environment variables
 cp .env.example .env
-# Set DATABASE_URL and JWT_SECRET in your .env file
+# Set DATABASE_URL, JWT_SECRET and SEED_ADMIN_PASSWORD in your .env file
 
 # Apply migrations and generate Prisma client
 npx prisma migrate deploy
 npx prisma generate
+
+# Optional: create the gym, admin account and default plans
+npx tsx prisma/seed.ts
 
 # Start the development server
 npm run start:dev

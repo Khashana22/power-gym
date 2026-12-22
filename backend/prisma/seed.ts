@@ -1,14 +1,18 @@
-const dbUrl = "postgresql://neondb_owner:REMOVED_DB_PASSWORD@ep-delicate-water-arcqmylf.c-4.us-west-2.aws.neon.tech/neondb?sslmode=require";
-process.env.DATABASE_URL = dbUrl;
-
+import 'dotenv/config';
 import { PrismaClient } from '../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import * as argon2 from 'argon2';
 
+const dbUrl = process.env.DATABASE_URL;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+if (!dbUrl || !adminPassword) {
+  throw new Error('DATABASE_URL and SEED_ADMIN_PASSWORD must be set (see .env.example)');
+}
+
 const adapter = new PrismaPg({ connectionString: dbUrl });
 const prisma = new PrismaClient({ adapter });
 
-async function main() {
+async function main(adminPassword: string) {
   console.log("Connecting to Neon PostgreSQL and seeding database...");
 
   // 1. Create or get Gym
@@ -30,7 +34,7 @@ async function main() {
   const adminEmail = "admin@powergym.com";
   let admin = await prisma.user.findUnique({ where: { email: adminEmail } });
   if (!admin) {
-    const hashedPassword = await argon2.hash("REMOVED_PASSWORD");
+    const hashedPassword = await argon2.hash(adminPassword);
     admin = await prisma.user.create({
       data: {
         fullName: "Sayed Khashana",
@@ -72,7 +76,7 @@ async function main() {
   console.log("✅ Seeding completed successfully!");
 }
 
-main()
+main(adminPassword)
   .catch(e => {
     console.error(e);
     process.exit(1);
